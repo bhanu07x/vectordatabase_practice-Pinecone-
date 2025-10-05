@@ -36,10 +36,6 @@ pip install pinecone
 
 api_key="xxxxxxxx"
 
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from pinecone import Pinecone
-
 
 # 3. Initialize embeddings (local, no API limit)
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
@@ -67,7 +63,6 @@ for i, doc in enumerate(text):
 # 6. Upsert into Pinecone
 index.upsert(vectors=to_upsert)
 
-print("✅ Data inserted into Pinecone")
 
 pip install langchain_pinecone
 
@@ -75,9 +70,6 @@ from langchain_pinecone import PineconeVectorStore
 
 vectorstore = PineconeVectorStore.from_existing_index("test", embeddings)
 
-# --------------------
-# 5. Create retriever
-# --------------------
 retriever = vectorstore.as_retriever(search_kwargs={"k": 2})
 
 os.environ["PINECONE_API_KEY"]=api_key
